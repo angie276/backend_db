@@ -1,24 +1,21 @@
-import express from 'express';
-import bodyParser from 'body-parser';
-import cors from 'cors';
+import app from './app.js';
+import sequelize from './src/config/database.js';
+async function main(){
+    try {
+        const init = process.argv[2]
+        if(init)
+            await sequelize.sync({force:true})
+        else
+            await sequelize.sync({force:false})
+        console.log('Base de datos sincornizada')
+        const PORT = 3005
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}.`);
+        })        
 
-import usuarioRouter from './src/routes/usuario.js';
-import partidoRouter from './src/routes/partido.js';
-import prediccionRouter from './src/routes/prediccion.js';
+    }catch(error){
+        console.log(error)
 
-const app = express();
-app.use(bodyParser.json());
-app.use(cors());
-
-app.get('/', (req, res) => {
-    return res.json({ mensaje: 'API Mundial - en memoria', code: 200 });
-});
-
-app.use('/auth', usuarioRouter);
-app.use('/partido', partidoRouter);
-app.use('/prediccion', prediccionRouter);
-
-const PORT = 3005;
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}.`);
-});
+    }
+}
+main()

@@ -1,10 +1,10 @@
 import partidoRepo from '../repositories/partido.js';
 
-const listar = () => partidoRepo.findAll();
+const listar = async () => await partidoRepo.findAll();
 
-const obtener = (id) => partidoRepo.findOne(id);
+const obtener = async (id) => await partidoRepo.findOne(id);
 
-const registrarMarcadorReal = (id, marcadorReal) => {
+const registrarMarcadorReal = async (id, marcadorReal) => {
     if (
         marcadorReal?.equipo1 === undefined ||
         marcadorReal?.equipo2 === undefined
@@ -12,7 +12,7 @@ const registrarMarcadorReal = (id, marcadorReal) => {
         return { success: false, message: 'Debes enviar el marcador (equipo1, equipo2).' };
     }
 
-    const partido = partidoRepo.setMarcadorReal(id, {
+    const partido = await partidoRepo.setMarcadorReal(id, {
         equipo1: parseInt(marcadorReal.equipo1),
         equipo2: parseInt(marcadorReal.equipo2)
     });
